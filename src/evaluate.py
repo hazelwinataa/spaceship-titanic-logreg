@@ -45,3 +45,14 @@ def print_evaluation(results: dict) -> None:
     print(results["classification_report"])
     print("Confusion Matrix:")
     print(results["confusion_matrix"])
+
+from sklearn.metrics import ConfusionMatrixDisplay
+import matplotlib.pyplot as plt
+import os
+
+# buat folder
+os.makedirs("reports/figures", exist_ok=True)
+
+ConfusionMatrixDisplay.from_estimator(model, X_val, y_val)
+plt.savefig("reports/figures/confusion_matrix.png")
+plt.close()
